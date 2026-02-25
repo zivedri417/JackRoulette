@@ -1,0 +1,31 @@
+/**
+ * Main class for the Roulette Application
+ * Entry point of the program
+ */
+class Main {
+
+    /** Initializes and runs the application flow */
+    function void main() {
+        var String name;
+        var RouletteGame game;
+        
+        // 1 Get player name from Homepage
+        // Note Class name Homepage must start with capital letter
+        let name = homepage.show();
+        
+        // 2 Show the Instructions screen
+        // Waits for user to press Space
+        do Instructions.show();
+        
+        // 3 Initialize the Game object with the name
+        let game = RouletteGame.new(name);
+        
+        // 4 Start the main game loop
+        do game.startGame();
+        
+        // 5 Clean up memory when game ends
+        do game.dispose();
+        
+        return;
+    }
+}

@@ -1,0 +1,53 @@
+class Instructions {
+
+    // Show help screen and wait for Space
+    function void show() {
+        var char key;
+        
+        do Screen.clearScreen();
+        
+        // --- Title ---
+        do Output.moveCursor(2, 23); // Top middle
+        do Output.printString("GAME INSTRUCTIONS");
+        
+        do Screen.drawLine(150, 35, 350, 35); // Line under title
+        
+        // --- Explain Keys ---
+        do Output.moveCursor(5, 5);
+        do Output.printString("CONTROLS:");
+        
+        do Output.moveCursor(7, 5);
+        do Output.printString("* Select Bet Type: R (Red), B (Black)");
+        do Output.moveCursor(8, 24);
+        do Output.printString("1, 2, 3 (Dozens), S (Specific Number)");
+        
+        do Output.moveCursor(10, 5);
+        do Output.printString("* Change Amount:   Press '+' to Add, '-' to Remove");
+        
+        do Output.moveCursor(12, 5);
+        do Output.printString("* Start Round:     Press SPACE");
+        
+        // --- Game Rules ---
+        do Output.moveCursor(15, 5);
+        do Output.printString("RULES:");
+        
+        do Output.moveCursor(17, 5);
+        do Output.printString("* EVEN numbers (2,4,6...) are RED.");
+        do Output.moveCursor(18, 5);
+        do Output.printString("* ODD numbers (1,3,5...)  are BLACK.");
+        do Output.moveCursor(19, 5);
+        do Output.printString("* ZERO (0) is neither (House wins).");
+        
+        // --- Start Message ---
+        do Output.moveCursor(22, 18);
+        do Output.printString(">>> Press SPACE to Start Game <<<");
+        
+        // --- Wait for Space key ---
+        let key = 0;
+        while (~(key = 32)) {
+            let key = Keyboard.keyPressed();
+        }
+        
+        return;
+    }
+}

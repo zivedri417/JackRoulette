@@ -1,0 +1,507 @@
+/**
+ * Roulette Game Class
+ * Manages the game logic graphics and betting system
+ */
+class RouletteGame {
+    // Player data
+    field int balance;       
+    field String playerName; 
+    field boolean isRunning;
+
+    // Betting amounts
+    field int betRed;
+    field int betBlack;
+    field int bet1_12;
+    field int bet13_24;
+    field int bet25_36;
+    
+    // Array for numbers 0 to 36
+    field Array specificBets; 
+    
+    // UI Helpers
+    field int currentSpecificTarget; 
+    field int selectionMode; 
+
+    // Strings for text to save memory
+    field String sRed;
+    field String sBlack;
+    field String s1_12;
+    field String s13_24;
+    field String s25_36;
+    field String sNumHeader;
+    field String sEraser; 
+    field String sArrow;       
+    field String sPrompt;      
+    field String sPlayerStr;   
+    field String sBalanceStr;  
+    
+    field String sWon;
+    field String sNoWin;
+    field String sBang;
+    field String sResultLabel;
+
+    field String sColorRed;
+    field String sColorBlack;
+    field String sColorGreen;
+    field String sGameOver;
+    field String sRestart;
+    
+    field String sKeysLegend; 
+
+    /** Constructor to setup the game */
+    constructor RouletteGame new(String name) {
+        let playerName = name;
+        let balance = 1000; 
+        let isRunning = true;
+        let specificBets = Array.new(37);
+        
+        // Init all strings once
+        let sRed = "(R) Red   : $";
+        let sBlack = "(B) Black : $";
+        let s1_12 = "(1) 1_12  : $";
+        let s13_24 = "(2) 13_24 : $";
+        let s25_36 = "(3) 25_36 : $";
+        let sNumHeader = "___ MY NUMBERS ___";
+        let sEraser = "   "; 
+        let sArrow = " <";
+        let sPrompt = "Bet Num(0_36):";
+        let sPlayerStr = "Player: ";
+        let sBalanceStr = "Balance: $";
+        
+        let sWon = "YOU WON $";
+        let sNoWin = "No Wins     ";
+        let sBang = "!";
+        let sResultLabel = "RESULT: ";
+
+        let sColorRed = "RED  ";
+        let sColorBlack = "BLACK";
+        let sColorGreen = "ZERO ";
+        let sGameOver = "GAME OVER NO MONEY!";
+        let sRestart = "SPACE=Restart ESC=Quit";
+        
+        let sKeysLegend = "Keys: S=Num +/-=Bet A=ALL IN Space=Spin";
+        
+        do resetBets();
+        return this;
+    }
+
+    /** Free memory to avoid heap overflow */
+    method void dispose() {
+        do sRed.dispose();
+        do sBlack.dispose();
+        do s1_12.dispose();
+        do s13_24.dispose();
+        do s25_36.dispose();
+        do sNumHeader.dispose();
+        do sEraser.dispose();
+        do sArrow.dispose();
+        do sPrompt.dispose();
+        do sPlayerStr.dispose();
+        do sBalanceStr.dispose();
+        do sWon.dispose();
+        do sNoWin.dispose();
+        do sBang.dispose();
+        do sResultLabel.dispose();
+        
+        do sColorRed.dispose();
+        do sColorBlack.dispose();
+        do sColorGreen.dispose();
+        do sGameOver.dispose();
+        do sRestart.dispose();
+        do sKeysLegend.dispose();
+        
+        do specificBets.dispose();
+        do Memory.deAlloc(this);
+        return;
+    }
+
+    /** Set all bets to zero */
+    method void resetBets() {
+        var int i;
+        let betRed = 0;
+        let betBlack = 0;
+        let bet1_12 = 0;
+        let bet13_24 = 0;
+        let bet25_36 = 0;
+        
+        let i = 0;
+        while (i < 37) {
+            let specificBets[i] = 0;
+            let i = i + 1;
+        }
+        
+        let currentSpecificTarget = 0; 
+        let selectionMode = 0; 
+        return;
+    }
+
+    /** Main game loop */
+    method void startGame() {
+        var char key;
+        var int winningNumber;
+        var boolean spinning;
+        while (~(Keyboard.keyPressed() = 0)) {
+        }
+        while (isRunning) {
+            
+            // Check if player has no money
+            if (balance < 1) {
+                do handleGameOver();
+                if (isRunning) {
+                    let balance = 1000;
+                }
+            }
+
+            if (isRunning) {
+                do resetBets();
+                do drawTable(); 
+                do updateBettingUI(); 
+                
+                let spinning = false;
+                let winningNumber = 0;
+                
+                // Betting phase loop
+                while (~spinning) {
+                    let key = Keyboard.keyPressed();
+                    
+                    if (~(key = 0)) {
+                        // Select betting modes
+                        if (key = 82) { let selectionMode = 1; } // R
+                        if (key = 66) { let selectionMode = 2; } // B
+                        if (key = 49) { let selectionMode = 3; } // 1
+                        if (key = 50) { let selectionMode = 4; } // 2
+                        if (key = 51) { let selectionMode = 5; } // 3
+                        
+                        if (key = 83) { // S for Number
+                             let selectionMode = 6;
+                             while (~(Keyboard.keyPressed() = 0)) {} // Wait release
+                             
+                             do Output.moveCursor(20, 26); 
+                             let currentSpecificTarget = Keyboard.readInt(sPrompt);
+                             
+                             if (currentSpecificTarget > 36) { let currentSpecificTarget = 36; }
+                             if (currentSpecificTarget < 0) { let currentSpecificTarget = 0; }
+                             
+                             // Auto bet 10 if possible
+                             if (balance > 9) {
+                                 let specificBets[currentSpecificTarget] = specificBets[currentSpecificTarget] + 10;
+                                 let balance = balance - 10;
+                             }
+                             
+                             do Output.moveCursor(20, 26);
+                             do Output.printString("                  ");
+                        } 
+
+                        // Adjust bet amount
+                        if ((key = 43) | (key = 131)) { do adjustBet(10); do Sys.wait(150); }
+                        if ((key = 45) | (key = 133)) { do adjustBet(-10); do Sys.wait(150); }
+                        
+                        if (key = 65) { // A for All In
+                             do handleAllIn(); 
+                             do Sys.wait(200); 
+                        }
+
+                        if (key = 32) { let spinning = true; } // SPACE
+                        if (key = 140) { let spinning = true; let isRunning = false; } // ESC
+
+                        do updateBettingUI();
+                    }
+                    
+                    // Randomizer
+                    let winningNumber = winningNumber + 1;
+                    if (winningNumber > 36) { let winningNumber = 0; }
+                }
+                
+                if (isRunning) {
+                    do runAnimation();
+                    do showResult(winningNumber); 
+                    do calculateWinnings(winningNumber);
+                    do Sys.wait(4000); 
+                }
+            }
+        }
+        return;
+    }
+
+    /** Put all money on current selection */
+    method void handleAllIn() {
+        var int allMoney;
+        
+        if (balance = 0) { return; }
+        if (selectionMode = 0) { return; }
+        
+        let allMoney = balance;
+        
+        if (selectionMode = 1) { let betRed = betRed + allMoney; }
+        if (selectionMode = 2) { let betBlack = betBlack + allMoney; }
+        if (selectionMode = 3) { let bet1_12 = bet1_12 + allMoney; }
+        if (selectionMode = 4) { let bet13_24 = bet13_24 + allMoney; }
+        if (selectionMode = 5) { let bet25_36 = bet25_36 + allMoney; }
+        
+        if (selectionMode = 6) { 
+             if ((currentSpecificTarget > -1) & (currentSpecificTarget < 37)) {
+                 let specificBets[currentSpecificTarget] = specificBets[currentSpecificTarget] + allMoney;
+             } else {
+                 return; 
+             }
+        }
+        
+        let balance = 0;
+        return;
+    }
+
+    /** Show Game Over screen */
+    method void handleGameOver() {
+        var char k;
+        do Screen.clearScreen();
+        
+        do Output.moveCursor(10, 20);
+        do Output.printString(sGameOver); 
+        
+        do Output.moveCursor(12, 18);
+        do Output.printString(sRestart);  
+        
+        let k = 0;
+        while (~(k = 32) & ~(k = 140)) {
+            let k = Keyboard.keyPressed();
+        }
+        
+        if (k = 140) { let isRunning = false; } 
+        return;
+    }
+
+    /** Add or remove money from bet */
+    method void adjustBet(int amount) {
+        if ((amount > 0) & (balance < amount)) { return; }
+        
+        if (selectionMode = 1) { if ((betRed + amount) > -1) { let betRed = betRed + amount; let balance = balance - amount; } }
+        if (selectionMode = 2) { if ((betBlack + amount) > -1) { let betBlack = betBlack + amount; let balance = balance - amount; } }
+        if (selectionMode = 3) { if ((bet1_12 + amount) > -1) { let bet1_12 = bet1_12 + amount; let balance = balance - amount; } }
+        if (selectionMode = 4) { if ((bet13_24 + amount) > -1) { let bet13_24 = bet13_24 + amount; let balance = balance - amount; } }
+        if (selectionMode = 5) { if ((bet25_36 + amount) > -1) { let bet25_36 = bet25_36 + amount; let balance = balance - amount; } }
+        if (selectionMode = 6) { 
+            if ((currentSpecificTarget > -1) & (currentSpecificTarget < 37)) {
+                if ((specificBets[currentSpecificTarget] + amount) > -1) {
+                    let specificBets[currentSpecificTarget] = specificBets[currentSpecificTarget] + amount;
+                    let balance = balance - amount;
+                }
+            }
+        }
+        return;
+    }
+
+    /** Update text on screen */
+    method void updateBettingUI() {
+        var int i;
+        var int row;
+        
+        do Output.moveCursor(0, 58); 
+        do Output.printInt(balance);
+        do Output.printString(sEraser);
+
+        do Output.moveCursor(3, 26);
+        if (selectionMode = 1) { do Output.printChar(62); } else { do Output.printChar(32); }
+        do Output.printString(sRed); do Output.printInt(betRed); do Output.printString(sEraser);
+        
+        do Output.moveCursor(4, 26);
+        if (selectionMode = 2) { do Output.printChar(62); } else { do Output.printChar(32); }
+        do Output.printString(sBlack); do Output.printInt(betBlack); do Output.printString(sEraser);
+        
+        do Output.moveCursor(6, 26);
+        if (selectionMode = 3) { do Output.printChar(62); } else { do Output.printChar(32); }
+        do Output.printString(s1_12); do Output.printInt(bet1_12); do Output.printString(sEraser);
+
+        do Output.moveCursor(7, 26);
+        if (selectionMode = 4) { do Output.printChar(62); } else { do Output.printChar(32); }
+        do Output.printString(s13_24); do Output.printInt(bet13_24); do Output.printString(sEraser);
+
+        do Output.moveCursor(8, 26);
+        if (selectionMode = 5) { do Output.printChar(62); } else { do Output.printChar(32); }
+        do Output.printString(s25_36); do Output.printInt(bet25_36); do Output.printString(sEraser);
+
+        do Output.moveCursor(10, 26);
+        do Output.printString(sNumHeader);
+
+        do Screen.setColor(false); 
+        do Screen.drawRectangle(200, 125, 500, 220);
+        do Screen.setColor(true);  
+        
+        let row = 12;
+        let i = 0;
+        
+        while ((i < 37) & (row < 21)) { 
+            if (specificBets[i] > 0) {
+                do Output.moveCursor(row, 28);
+                do Output.printChar(35); 
+                do Output.printInt(i);
+                do Output.printChar(58); 
+                do Output.printChar(32); 
+                do Output.printChar(36); 
+                do Output.printInt(specificBets[i]);
+                
+                if ((selectionMode = 6) & (currentSpecificTarget = i)) {
+                     do Output.printString(sArrow);
+                }
+                let row = row + 1;
+            }
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Check if player won money */
+    method void calculateWinnings(int result) {
+        var int win;
+        let win = 0;
+        
+        if (~(result = 0)) {
+            if ((result - ((result / 2) * 2)) = 0) { let win = win + (betRed * 2); }
+            else { let win = win + (betBlack * 2); }
+        }
+        
+        if ((result > 0) & (result < 13)) { let win = win + (bet1_12 * 3); }
+        if ((result > 12) & (result < 25)) { let win = win + (bet13_24 * 3); }
+        if ((result > 24) & (result < 37)) { let win = win + (bet25_36 * 3); }
+        
+        if (specificBets[result] > 0) {
+            let win = win + (specificBets[result] * 36);
+        }
+        
+        let balance = balance + win;
+        
+        do Output.moveCursor(21, 6); 
+        if (win > 0) {
+            do Output.printString(sWon); 
+            do Output.printInt(win);
+            do Output.printString(sBang); 
+        }
+        else {
+            do Output.printString(sNoWin); 
+        }
+        return;
+    }
+
+    /** Animation for the wheel */
+    method void runAnimation() {
+        var int i;
+        var int ballPhase;
+        var int delay;
+        
+        do Output.moveCursor(20, 8);
+        do Output.printString("           "); 
+        do Output.moveCursor(21, 6); 
+        do Output.printString("           ");
+        do Output.moveCursor(19, 11);
+        do Output.printString("     ");
+        
+        let i = 0;
+        let ballPhase = 0;
+        let delay = 20;
+        
+        while (i < 40) { 
+            let ballPhase = ballPhase + 1;
+            if (ballPhase > 7) { let ballPhase = 0; }
+            do drawBall(ballPhase);
+            
+            do Sys.wait(delay); 
+            
+            if (i > 15) { let delay = delay + 5; }
+            if (i > 30) { let delay = delay + 10; }
+            
+            let i = i + 1;
+        }
+        return;
+    }
+
+    /** Draw the ball moving */
+    method void drawBall(int phase) {
+        do Screen.setColor(true); 
+        do Screen.drawCircle(100, 110, 80); 
+        do Screen.setColor(false);
+        do Screen.drawCircle(100, 110, 70); 
+        
+        do drawWheelDetails(); 
+        
+        do Screen.setColor(false);
+        if (phase = 0) { do Screen.drawCircle(100, 35, 6); }  
+        if (phase = 1) { do Screen.drawCircle(153, 57, 6); }  
+        if (phase = 2) { do Screen.drawCircle(175, 110, 6); } 
+        if (phase = 3) { do Screen.drawCircle(153, 163, 6); } 
+        if (phase = 4) { do Screen.drawCircle(100, 185, 6); } 
+        if (phase = 5) { do Screen.drawCircle(47, 163, 6); }  
+        if (phase = 6) { do Screen.drawCircle(25, 110, 6); }  
+        if (phase = 7) { do Screen.drawCircle(47, 57, 6); }   
+        
+        return;
+    }
+
+    /** Draw lines inside wheel */
+    method void drawWheelDetails() {
+        do Screen.setColor(true); 
+        
+        do Screen.drawLine(100, 40, 100, 180); 
+        do Screen.drawLine(30, 110, 170, 110); 
+        do Screen.drawLine(50, 60, 150, 160); 
+        do Screen.drawLine(150, 60, 50, 160);
+        
+        do Screen.setColor(true);
+        do Screen.drawCircle(100, 110, 10);
+        
+        return;
+    }
+
+    /** Print result below wheel */
+    method void showResult(int number) {
+        do Output.moveCursor(20, 8); 
+        do Output.printString(sResultLabel); 
+        do Output.printInt(number);
+        
+        do Output.moveCursor(19, 11);
+        
+        if (number = 0) {
+            do Output.printString(sColorGreen);
+        }
+        else {
+            if ((number - ((number / 2) * 2)) = 0) { 
+                do Output.printString(sColorRed); 
+            }
+            else {
+                do Output.printString(sColorBlack); 
+            }
+        }
+
+        do Sys.wait(200);
+        do Screen.setColor(false); 
+        do Screen.drawCircle(100, 110, 5); 
+        do Sys.wait(200);
+        do Screen.setColor(true);
+        do Screen.drawCircle(100, 110, 5);
+        
+        return;
+    }
+
+    /** Draw static interface */
+    method void drawTable() {
+        do Screen.clearScreen();
+        
+        do Screen.setColor(true); 
+        do Screen.drawCircle(100, 110, 90); 
+        do Screen.setColor(false); 
+        do Screen.drawCircle(100, 110, 70); 
+        
+        do drawWheelDetails();
+
+        do Screen.drawLine(200, 0, 200, 255);
+        
+        do Output.moveCursor(0, 0); 
+        do Output.printString(sPlayerStr); do Output.printString(playerName);
+        
+        do Output.moveCursor(0, 47); 
+        do Output.printString(sBalanceStr); 
+        
+        do Output.moveCursor(22, 12);
+        do Output.printString(sKeysLegend);
+        
+        return;
+    }
+}

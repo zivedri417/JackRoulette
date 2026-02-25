@@ -1,0 +1,25 @@
+/**
+ * Homepage Class
+ * Handles the welcome screen and player login
+ */
+class homepage {
+
+    /** * Displays welcome message and captures player name 
+     * Returns the input name
+     */
+    function String show() {
+        var String playname;
+        
+        do Screen.clearScreen();
+        
+        // Print welcome title in the center
+        do Output.moveCursor(10, 23); 
+        do Output.printString("Welcome to Roulette!");
+        
+        // Ask for user name
+        do Output.moveCursor(12, 20);
+        let playname = Keyboard.readLine("Please enter your name: ");
+        
+        return playname;
+   }
+}

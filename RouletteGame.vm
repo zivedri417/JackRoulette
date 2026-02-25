@@ -1,0 +1,2269 @@
+function RouletteGame.new 0
+    push constant 32
+    call Memory.alloc 1
+    pop pointer 0
+    push argument 0
+    pop this 1
+    push constant 1000
+    pop this 0
+    push constant 1
+    neg
+    pop this 2
+    push constant 37
+    call Array.new 1
+    pop this 8
+    push constant 13
+    call String.new 1
+    push constant 40
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 100
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 36
+    call String.appendChar 2
+    pop this 11
+    push constant 13
+    call String.new 1
+    push constant 40
+    call String.appendChar 2
+    push constant 66
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 66
+    call String.appendChar 2
+    push constant 108
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 99
+    call String.appendChar 2
+    push constant 107
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 36
+    call String.appendChar 2
+    pop this 12
+    push constant 13
+    call String.new 1
+    push constant 40
+    call String.appendChar 2
+    push constant 49
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 49
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 49
+    call String.appendChar 2
+    push constant 50
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 36
+    call String.appendChar 2
+    pop this 13
+    push constant 13
+    call String.new 1
+    push constant 40
+    call String.appendChar 2
+    push constant 50
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 49
+    call String.appendChar 2
+    push constant 51
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 50
+    call String.appendChar 2
+    push constant 52
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 36
+    call String.appendChar 2
+    pop this 14
+    push constant 13
+    call String.new 1
+    push constant 40
+    call String.appendChar 2
+    push constant 51
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 50
+    call String.appendChar 2
+    push constant 53
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 51
+    call String.appendChar 2
+    push constant 54
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 36
+    call String.appendChar 2
+    pop this 15
+    push constant 18
+    call String.new 1
+    push constant 95
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 77
+    call String.appendChar 2
+    push constant 89
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 85
+    call String.appendChar 2
+    push constant 77
+    call String.appendChar 2
+    push constant 66
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    pop this 16
+    push constant 3
+    call String.new 1
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 17
+    push constant 2
+    call String.new 1
+    push constant 32
+    call String.appendChar 2
+    push constant 60
+    call String.appendChar 2
+    pop this 18
+    push constant 14
+    call String.new 1
+    push constant 66
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 117
+    call String.appendChar 2
+    push constant 109
+    call String.appendChar 2
+    push constant 40
+    call String.appendChar 2
+    push constant 48
+    call String.appendChar 2
+    push constant 95
+    call String.appendChar 2
+    push constant 51
+    call String.appendChar 2
+    push constant 54
+    call String.appendChar 2
+    push constant 41
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    pop this 19
+    push constant 8
+    call String.new 1
+    push constant 80
+    call String.appendChar 2
+    push constant 108
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 121
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 20
+    push constant 10
+    call String.new 1
+    push constant 66
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 108
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 110
+    call String.appendChar 2
+    push constant 99
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 36
+    call String.appendChar 2
+    pop this 21
+    push constant 9
+    call String.new 1
+    push constant 89
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 85
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 87
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 36
+    call String.appendChar 2
+    pop this 22
+    push constant 12
+    call String.new 1
+    push constant 78
+    call String.appendChar 2
+    push constant 111
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 87
+    call String.appendChar 2
+    push constant 105
+    call String.appendChar 2
+    push constant 110
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 23
+    push constant 1
+    call String.new 1
+    push constant 33
+    call String.appendChar 2
+    pop this 24
+    push constant 8
+    call String.new 1
+    push constant 82
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 85
+    call String.appendChar 2
+    push constant 76
+    call String.appendChar 2
+    push constant 84
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 25
+    push constant 5
+    call String.new 1
+    push constant 82
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 68
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 26
+    push constant 5
+    call String.new 1
+    push constant 66
+    call String.appendChar 2
+    push constant 76
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 67
+    call String.appendChar 2
+    push constant 75
+    call String.appendChar 2
+    pop this 27
+    push constant 5
+    call String.new 1
+    push constant 90
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    pop this 28
+    push constant 19
+    call String.new 1
+    push constant 71
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 77
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 86
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 77
+    call String.appendChar 2
+    push constant 79
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 89
+    call String.appendChar 2
+    push constant 33
+    call String.appendChar 2
+    pop this 29
+    push constant 22
+    call String.new 1
+    push constant 83
+    call String.appendChar 2
+    push constant 80
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 67
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 61
+    call String.appendChar 2
+    push constant 82
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 114
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 69
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 67
+    call String.appendChar 2
+    push constant 61
+    call String.appendChar 2
+    push constant 81
+    call String.appendChar 2
+    push constant 117
+    call String.appendChar 2
+    push constant 105
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    pop this 30
+    push constant 39
+    call String.new 1
+    push constant 75
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 121
+    call String.appendChar 2
+    push constant 115
+    call String.appendChar 2
+    push constant 58
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 61
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 117
+    call String.appendChar 2
+    push constant 109
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 43
+    call String.appendChar 2
+    push constant 47
+    call String.appendChar 2
+    push constant 45
+    call String.appendChar 2
+    push constant 61
+    call String.appendChar 2
+    push constant 66
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 116
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 61
+    call String.appendChar 2
+    push constant 65
+    call String.appendChar 2
+    push constant 76
+    call String.appendChar 2
+    push constant 76
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 73
+    call String.appendChar 2
+    push constant 78
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 112
+    call String.appendChar 2
+    push constant 97
+    call String.appendChar 2
+    push constant 99
+    call String.appendChar 2
+    push constant 101
+    call String.appendChar 2
+    push constant 61
+    call String.appendChar 2
+    push constant 83
+    call String.appendChar 2
+    push constant 112
+    call String.appendChar 2
+    push constant 105
+    call String.appendChar 2
+    push constant 110
+    call String.appendChar 2
+    pop this 31
+    push pointer 0
+    call RouletteGame.resetBets 1
+    pop temp 0
+    push pointer 0
+    return
+function RouletteGame.dispose 0
+    push argument 0
+    pop pointer 0
+    push this 11
+    call String.dispose 1
+    pop temp 0
+    push this 12
+    call String.dispose 1
+    pop temp 0
+    push this 13
+    call String.dispose 1
+    pop temp 0
+    push this 14
+    call String.dispose 1
+    pop temp 0
+    push this 15
+    call String.dispose 1
+    pop temp 0
+    push this 16
+    call String.dispose 1
+    pop temp 0
+    push this 17
+    call String.dispose 1
+    pop temp 0
+    push this 18
+    call String.dispose 1
+    pop temp 0
+    push this 19
+    call String.dispose 1
+    pop temp 0
+    push this 20
+    call String.dispose 1
+    pop temp 0
+    push this 21
+    call String.dispose 1
+    pop temp 0
+    push this 22
+    call String.dispose 1
+    pop temp 0
+    push this 23
+    call String.dispose 1
+    pop temp 0
+    push this 24
+    call String.dispose 1
+    pop temp 0
+    push this 25
+    call String.dispose 1
+    pop temp 0
+    push this 26
+    call String.dispose 1
+    pop temp 0
+    push this 27
+    call String.dispose 1
+    pop temp 0
+    push this 28
+    call String.dispose 1
+    pop temp 0
+    push this 29
+    call String.dispose 1
+    pop temp 0
+    push this 30
+    call String.dispose 1
+    pop temp 0
+    push this 31
+    call String.dispose 1
+    pop temp 0
+    push this 8
+    call Array.dispose 1
+    pop temp 0
+    push pointer 0
+    call Memory.deAlloc 1
+    pop temp 0
+    push constant 0
+    return
+function RouletteGame.resetBets 1
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop this 3
+    push constant 0
+    pop this 4
+    push constant 0
+    pop this 5
+    push constant 0
+    pop this 6
+    push constant 0
+    pop this 7
+    push constant 0
+    pop local 0
+label RouletteGame_0
+    push local 0
+    push constant 37
+    lt
+    not
+    if-goto RouletteGame_1
+    push local 0
+    push this 8
+    add
+    push constant 0
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto RouletteGame_0
+label RouletteGame_1
+    push constant 0
+    pop this 9
+    push constant 0
+    pop this 10
+    push constant 0
+    return
+function RouletteGame.startGame 3
+    push argument 0
+    pop pointer 0
+label RouletteGame_2
+    call Keyboard.keyPressed 0
+    push constant 0
+    eq
+    not
+    not
+    if-goto RouletteGame_3
+    goto RouletteGame_2
+label RouletteGame_3
+label RouletteGame_4
+    push this 2
+    not
+    if-goto RouletteGame_5
+    push this 0
+    push constant 1
+    lt
+    not
+    if-goto RouletteGame_7
+    push pointer 0
+    call RouletteGame.handleGameOver 1
+    pop temp 0
+    push this 2
+    not
+    if-goto RouletteGame_9
+    push constant 1000
+    pop this 0
+    goto RouletteGame_8
+label RouletteGame_9
+label RouletteGame_8
+    goto RouletteGame_6
+label RouletteGame_7
+label RouletteGame_6
+    push this 2
+    not
+    if-goto RouletteGame_11
+    push pointer 0
+    call RouletteGame.resetBets 1
+    pop temp 0
+    push pointer 0
+    call RouletteGame.drawTable 1
+    pop temp 0
+    push pointer 0
+    call RouletteGame.updateBettingUI 1
+    pop temp 0
+    push constant 0
+    pop local 2
+    push constant 0
+    pop local 1
+label RouletteGame_12
+    push local 2
+    not
+    not
+    if-goto RouletteGame_13
+    call Keyboard.keyPressed 0
+    pop local 0
+    push local 0
+    push constant 0
+    eq
+    not
+    not
+    if-goto RouletteGame_15
+    push local 0
+    push constant 82
+    eq
+    not
+    if-goto RouletteGame_17
+    push constant 1
+    pop this 10
+    goto RouletteGame_16
+label RouletteGame_17
+label RouletteGame_16
+    push local 0
+    push constant 66
+    eq
+    not
+    if-goto RouletteGame_19
+    push constant 2
+    pop this 10
+    goto RouletteGame_18
+label RouletteGame_19
+label RouletteGame_18
+    push local 0
+    push constant 49
+    eq
+    not
+    if-goto RouletteGame_21
+    push constant 3
+    pop this 10
+    goto RouletteGame_20
+label RouletteGame_21
+label RouletteGame_20
+    push local 0
+    push constant 50
+    eq
+    not
+    if-goto RouletteGame_23
+    push constant 4
+    pop this 10
+    goto RouletteGame_22
+label RouletteGame_23
+label RouletteGame_22
+    push local 0
+    push constant 51
+    eq
+    not
+    if-goto RouletteGame_25
+    push constant 5
+    pop this 10
+    goto RouletteGame_24
+label RouletteGame_25
+label RouletteGame_24
+    push local 0
+    push constant 83
+    eq
+    not
+    if-goto RouletteGame_27
+    push constant 6
+    pop this 10
+label RouletteGame_28
+    call Keyboard.keyPressed 0
+    push constant 0
+    eq
+    not
+    not
+    if-goto RouletteGame_29
+    goto RouletteGame_28
+label RouletteGame_29
+    push constant 20
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push this 19
+    call Keyboard.readInt 1
+    pop this 9
+    push this 9
+    push constant 36
+    gt
+    not
+    if-goto RouletteGame_31
+    push constant 36
+    pop this 9
+    goto RouletteGame_30
+label RouletteGame_31
+label RouletteGame_30
+    push this 9
+    push constant 0
+    lt
+    not
+    if-goto RouletteGame_33
+    push constant 0
+    pop this 9
+    goto RouletteGame_32
+label RouletteGame_33
+label RouletteGame_32
+    push this 0
+    push constant 9
+    gt
+    not
+    if-goto RouletteGame_35
+    push this 9
+    push this 8
+    add
+    push this 9
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    push constant 10
+    add
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 0
+    push constant 10
+    sub
+    pop this 0
+    goto RouletteGame_34
+label RouletteGame_35
+label RouletteGame_34
+    push constant 20
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push constant 18
+    call String.new 1
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    goto RouletteGame_26
+label RouletteGame_27
+label RouletteGame_26
+    push local 0
+    push constant 43
+    eq
+    push local 0
+    push constant 131
+    eq
+    or
+    not
+    if-goto RouletteGame_37
+    push pointer 0
+    push constant 10
+    call RouletteGame.adjustBet 2
+    pop temp 0
+    push constant 150
+    call Sys.wait 1
+    pop temp 0
+    goto RouletteGame_36
+label RouletteGame_37
+label RouletteGame_36
+    push local 0
+    push constant 45
+    eq
+    push local 0
+    push constant 133
+    eq
+    or
+    not
+    if-goto RouletteGame_39
+    push pointer 0
+    push constant 10
+    neg
+    call RouletteGame.adjustBet 2
+    pop temp 0
+    push constant 150
+    call Sys.wait 1
+    pop temp 0
+    goto RouletteGame_38
+label RouletteGame_39
+label RouletteGame_38
+    push local 0
+    push constant 65
+    eq
+    not
+    if-goto RouletteGame_41
+    push pointer 0
+    call RouletteGame.handleAllIn 1
+    pop temp 0
+    push constant 200
+    call Sys.wait 1
+    pop temp 0
+    goto RouletteGame_40
+label RouletteGame_41
+label RouletteGame_40
+    push local 0
+    push constant 32
+    eq
+    not
+    if-goto RouletteGame_43
+    push constant 1
+    neg
+    pop local 2
+    goto RouletteGame_42
+label RouletteGame_43
+label RouletteGame_42
+    push local 0
+    push constant 140
+    eq
+    not
+    if-goto RouletteGame_45
+    push constant 1
+    neg
+    pop local 2
+    push constant 0
+    pop this 2
+    goto RouletteGame_44
+label RouletteGame_45
+label RouletteGame_44
+    push pointer 0
+    call RouletteGame.updateBettingUI 1
+    pop temp 0
+    goto RouletteGame_14
+label RouletteGame_15
+label RouletteGame_14
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    push local 1
+    push constant 36
+    gt
+    not
+    if-goto RouletteGame_47
+    push constant 0
+    pop local 1
+    goto RouletteGame_46
+label RouletteGame_47
+label RouletteGame_46
+    goto RouletteGame_12
+label RouletteGame_13
+    push this 2
+    not
+    if-goto RouletteGame_49
+    push pointer 0
+    call RouletteGame.runAnimation 1
+    pop temp 0
+    push pointer 0
+    push local 1
+    call RouletteGame.showResult 2
+    pop temp 0
+    push pointer 0
+    push local 1
+    call RouletteGame.calculateWinnings 2
+    pop temp 0
+    push constant 4000
+    call Sys.wait 1
+    pop temp 0
+    goto RouletteGame_48
+label RouletteGame_49
+label RouletteGame_48
+    goto RouletteGame_10
+label RouletteGame_11
+label RouletteGame_10
+    goto RouletteGame_4
+label RouletteGame_5
+    push constant 0
+    return
+function RouletteGame.handleAllIn 1
+    push argument 0
+    pop pointer 0
+    push this 0
+    push constant 0
+    eq
+    not
+    if-goto RouletteGame_51
+    push constant 0
+    return
+    goto RouletteGame_50
+label RouletteGame_51
+label RouletteGame_50
+    push this 10
+    push constant 0
+    eq
+    not
+    if-goto RouletteGame_53
+    push constant 0
+    return
+    goto RouletteGame_52
+label RouletteGame_53
+label RouletteGame_52
+    push this 0
+    pop local 0
+    push this 10
+    push constant 1
+    eq
+    not
+    if-goto RouletteGame_55
+    push this 3
+    push local 0
+    add
+    pop this 3
+    goto RouletteGame_54
+label RouletteGame_55
+label RouletteGame_54
+    push this 10
+    push constant 2
+    eq
+    not
+    if-goto RouletteGame_57
+    push this 4
+    push local 0
+    add
+    pop this 4
+    goto RouletteGame_56
+label RouletteGame_57
+label RouletteGame_56
+    push this 10
+    push constant 3
+    eq
+    not
+    if-goto RouletteGame_59
+    push this 5
+    push local 0
+    add
+    pop this 5
+    goto RouletteGame_58
+label RouletteGame_59
+label RouletteGame_58
+    push this 10
+    push constant 4
+    eq
+    not
+    if-goto RouletteGame_61
+    push this 6
+    push local 0
+    add
+    pop this 6
+    goto RouletteGame_60
+label RouletteGame_61
+label RouletteGame_60
+    push this 10
+    push constant 5
+    eq
+    not
+    if-goto RouletteGame_63
+    push this 7
+    push local 0
+    add
+    pop this 7
+    goto RouletteGame_62
+label RouletteGame_63
+label RouletteGame_62
+    push this 10
+    push constant 6
+    eq
+    not
+    if-goto RouletteGame_65
+    push this 9
+    push constant 1
+    neg
+    gt
+    push this 9
+    push constant 37
+    lt
+    and
+    not
+    if-goto RouletteGame_67
+    push this 9
+    push this 8
+    add
+    push this 9
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    push local 0
+    add
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    goto RouletteGame_66
+label RouletteGame_67
+    push constant 0
+    return
+label RouletteGame_66
+    goto RouletteGame_64
+label RouletteGame_65
+label RouletteGame_64
+    push constant 0
+    pop this 0
+    push constant 0
+    return
+function RouletteGame.handleGameOver 1
+    push argument 0
+    pop pointer 0
+    call Screen.clearScreen 0
+    pop temp 0
+    push constant 10
+    push constant 20
+    call Output.moveCursor 2
+    pop temp 0
+    push this 29
+    call Output.printString 1
+    pop temp 0
+    push constant 12
+    push constant 18
+    call Output.moveCursor 2
+    pop temp 0
+    push this 30
+    call Output.printString 1
+    pop temp 0
+    push constant 0
+    pop local 0
+label RouletteGame_68
+    push local 0
+    push constant 32
+    eq
+    not
+    push local 0
+    push constant 140
+    eq
+    not
+    and
+    not
+    if-goto RouletteGame_69
+    call Keyboard.keyPressed 0
+    pop local 0
+    goto RouletteGame_68
+label RouletteGame_69
+    push local 0
+    push constant 140
+    eq
+    not
+    if-goto RouletteGame_71
+    push constant 0
+    pop this 2
+    goto RouletteGame_70
+label RouletteGame_71
+label RouletteGame_70
+    push constant 0
+    return
+function RouletteGame.adjustBet 0
+    push argument 0
+    pop pointer 0
+    push argument 1
+    push constant 0
+    gt
+    push this 0
+    push argument 1
+    lt
+    and
+    not
+    if-goto RouletteGame_73
+    push constant 0
+    return
+    goto RouletteGame_72
+label RouletteGame_73
+label RouletteGame_72
+    push this 10
+    push constant 1
+    eq
+    not
+    if-goto RouletteGame_75
+    push this 3
+    push argument 1
+    add
+    push constant 1
+    neg
+    gt
+    not
+    if-goto RouletteGame_77
+    push this 3
+    push argument 1
+    add
+    pop this 3
+    push this 0
+    push argument 1
+    sub
+    pop this 0
+    goto RouletteGame_76
+label RouletteGame_77
+label RouletteGame_76
+    goto RouletteGame_74
+label RouletteGame_75
+label RouletteGame_74
+    push this 10
+    push constant 2
+    eq
+    not
+    if-goto RouletteGame_79
+    push this 4
+    push argument 1
+    add
+    push constant 1
+    neg
+    gt
+    not
+    if-goto RouletteGame_81
+    push this 4
+    push argument 1
+    add
+    pop this 4
+    push this 0
+    push argument 1
+    sub
+    pop this 0
+    goto RouletteGame_80
+label RouletteGame_81
+label RouletteGame_80
+    goto RouletteGame_78
+label RouletteGame_79
+label RouletteGame_78
+    push this 10
+    push constant 3
+    eq
+    not
+    if-goto RouletteGame_83
+    push this 5
+    push argument 1
+    add
+    push constant 1
+    neg
+    gt
+    not
+    if-goto RouletteGame_85
+    push this 5
+    push argument 1
+    add
+    pop this 5
+    push this 0
+    push argument 1
+    sub
+    pop this 0
+    goto RouletteGame_84
+label RouletteGame_85
+label RouletteGame_84
+    goto RouletteGame_82
+label RouletteGame_83
+label RouletteGame_82
+    push this 10
+    push constant 4
+    eq
+    not
+    if-goto RouletteGame_87
+    push this 6
+    push argument 1
+    add
+    push constant 1
+    neg
+    gt
+    not
+    if-goto RouletteGame_89
+    push this 6
+    push argument 1
+    add
+    pop this 6
+    push this 0
+    push argument 1
+    sub
+    pop this 0
+    goto RouletteGame_88
+label RouletteGame_89
+label RouletteGame_88
+    goto RouletteGame_86
+label RouletteGame_87
+label RouletteGame_86
+    push this 10
+    push constant 5
+    eq
+    not
+    if-goto RouletteGame_91
+    push this 7
+    push argument 1
+    add
+    push constant 1
+    neg
+    gt
+    not
+    if-goto RouletteGame_93
+    push this 7
+    push argument 1
+    add
+    pop this 7
+    push this 0
+    push argument 1
+    sub
+    pop this 0
+    goto RouletteGame_92
+label RouletteGame_93
+label RouletteGame_92
+    goto RouletteGame_90
+label RouletteGame_91
+label RouletteGame_90
+    push this 10
+    push constant 6
+    eq
+    not
+    if-goto RouletteGame_95
+    push this 9
+    push constant 1
+    neg
+    gt
+    push this 9
+    push constant 37
+    lt
+    and
+    not
+    if-goto RouletteGame_97
+    push this 9
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    push argument 1
+    add
+    push constant 1
+    neg
+    gt
+    not
+    if-goto RouletteGame_99
+    push this 9
+    push this 8
+    add
+    push this 9
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    push argument 1
+    add
+    pop temp 0
+    pop pointer 1
+    push temp 0
+    pop that 0
+    push this 0
+    push argument 1
+    sub
+    pop this 0
+    goto RouletteGame_98
+label RouletteGame_99
+label RouletteGame_98
+    goto RouletteGame_96
+label RouletteGame_97
+label RouletteGame_96
+    goto RouletteGame_94
+label RouletteGame_95
+label RouletteGame_94
+    push constant 0
+    return
+function RouletteGame.updateBettingUI 2
+    push argument 0
+    pop pointer 0
+    push constant 0
+    push constant 58
+    call Output.moveCursor 2
+    pop temp 0
+    push this 0
+    call Output.printInt 1
+    pop temp 0
+    push this 17
+    call Output.printString 1
+    pop temp 0
+    push constant 3
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push this 10
+    push constant 1
+    eq
+    not
+    if-goto RouletteGame_101
+    push constant 62
+    call Output.printChar 1
+    pop temp 0
+    goto RouletteGame_100
+label RouletteGame_101
+    push constant 32
+    call Output.printChar 1
+    pop temp 0
+label RouletteGame_100
+    push this 11
+    call Output.printString 1
+    pop temp 0
+    push this 3
+    call Output.printInt 1
+    pop temp 0
+    push this 17
+    call Output.printString 1
+    pop temp 0
+    push constant 4
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push this 10
+    push constant 2
+    eq
+    not
+    if-goto RouletteGame_103
+    push constant 62
+    call Output.printChar 1
+    pop temp 0
+    goto RouletteGame_102
+label RouletteGame_103
+    push constant 32
+    call Output.printChar 1
+    pop temp 0
+label RouletteGame_102
+    push this 12
+    call Output.printString 1
+    pop temp 0
+    push this 4
+    call Output.printInt 1
+    pop temp 0
+    push this 17
+    call Output.printString 1
+    pop temp 0
+    push constant 6
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push this 10
+    push constant 3
+    eq
+    not
+    if-goto RouletteGame_105
+    push constant 62
+    call Output.printChar 1
+    pop temp 0
+    goto RouletteGame_104
+label RouletteGame_105
+    push constant 32
+    call Output.printChar 1
+    pop temp 0
+label RouletteGame_104
+    push this 13
+    call Output.printString 1
+    pop temp 0
+    push this 5
+    call Output.printInt 1
+    pop temp 0
+    push this 17
+    call Output.printString 1
+    pop temp 0
+    push constant 7
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push this 10
+    push constant 4
+    eq
+    not
+    if-goto RouletteGame_107
+    push constant 62
+    call Output.printChar 1
+    pop temp 0
+    goto RouletteGame_106
+label RouletteGame_107
+    push constant 32
+    call Output.printChar 1
+    pop temp 0
+label RouletteGame_106
+    push this 14
+    call Output.printString 1
+    pop temp 0
+    push this 6
+    call Output.printInt 1
+    pop temp 0
+    push this 17
+    call Output.printString 1
+    pop temp 0
+    push constant 8
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push this 10
+    push constant 5
+    eq
+    not
+    if-goto RouletteGame_109
+    push constant 62
+    call Output.printChar 1
+    pop temp 0
+    goto RouletteGame_108
+label RouletteGame_109
+    push constant 32
+    call Output.printChar 1
+    pop temp 0
+label RouletteGame_108
+    push this 15
+    call Output.printString 1
+    pop temp 0
+    push this 7
+    call Output.printInt 1
+    pop temp 0
+    push this 17
+    call Output.printString 1
+    pop temp 0
+    push constant 10
+    push constant 26
+    call Output.moveCursor 2
+    pop temp 0
+    push this 16
+    call Output.printString 1
+    pop temp 0
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push constant 200
+    push constant 125
+    push constant 500
+    push constant 220
+    call Screen.drawRectangle 4
+    pop temp 0
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 12
+    pop local 1
+    push constant 0
+    pop local 0
+label RouletteGame_110
+    push local 0
+    push constant 37
+    lt
+    push local 1
+    push constant 21
+    lt
+    and
+    not
+    if-goto RouletteGame_111
+    push local 0
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    push constant 0
+    gt
+    not
+    if-goto RouletteGame_113
+    push local 1
+    push constant 28
+    call Output.moveCursor 2
+    pop temp 0
+    push constant 35
+    call Output.printChar 1
+    pop temp 0
+    push local 0
+    call Output.printInt 1
+    pop temp 0
+    push constant 58
+    call Output.printChar 1
+    pop temp 0
+    push constant 32
+    call Output.printChar 1
+    pop temp 0
+    push constant 36
+    call Output.printChar 1
+    pop temp 0
+    push local 0
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    call Output.printInt 1
+    pop temp 0
+    push this 10
+    push constant 6
+    eq
+    push this 9
+    push local 0
+    eq
+    and
+    not
+    if-goto RouletteGame_115
+    push this 18
+    call Output.printString 1
+    pop temp 0
+    goto RouletteGame_114
+label RouletteGame_115
+label RouletteGame_114
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    goto RouletteGame_112
+label RouletteGame_113
+label RouletteGame_112
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto RouletteGame_110
+label RouletteGame_111
+    push constant 0
+    return
+function RouletteGame.calculateWinnings 1
+    push argument 0
+    pop pointer 0
+    push constant 0
+    pop local 0
+    push argument 1
+    push constant 0
+    eq
+    not
+    not
+    if-goto RouletteGame_117
+    push argument 1
+    push argument 1
+    push constant 2
+    call Math.divide 2
+    push constant 2
+    call Math.multiply 2
+    sub
+    push constant 0
+    eq
+    not
+    if-goto RouletteGame_119
+    push local 0
+    push this 3
+    push constant 2
+    call Math.multiply 2
+    add
+    pop local 0
+    goto RouletteGame_118
+label RouletteGame_119
+    push local 0
+    push this 4
+    push constant 2
+    call Math.multiply 2
+    add
+    pop local 0
+label RouletteGame_118
+    goto RouletteGame_116
+label RouletteGame_117
+label RouletteGame_116
+    push argument 1
+    push constant 0
+    gt
+    push argument 1
+    push constant 13
+    lt
+    and
+    not
+    if-goto RouletteGame_121
+    push local 0
+    push this 5
+    push constant 3
+    call Math.multiply 2
+    add
+    pop local 0
+    goto RouletteGame_120
+label RouletteGame_121
+label RouletteGame_120
+    push argument 1
+    push constant 12
+    gt
+    push argument 1
+    push constant 25
+    lt
+    and
+    not
+    if-goto RouletteGame_123
+    push local 0
+    push this 6
+    push constant 3
+    call Math.multiply 2
+    add
+    pop local 0
+    goto RouletteGame_122
+label RouletteGame_123
+label RouletteGame_122
+    push argument 1
+    push constant 24
+    gt
+    push argument 1
+    push constant 37
+    lt
+    and
+    not
+    if-goto RouletteGame_125
+    push local 0
+    push this 7
+    push constant 3
+    call Math.multiply 2
+    add
+    pop local 0
+    goto RouletteGame_124
+label RouletteGame_125
+label RouletteGame_124
+    push argument 1
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    push constant 0
+    gt
+    not
+    if-goto RouletteGame_127
+    push local 0
+    push argument 1
+    push this 8
+    add
+    pop pointer 1
+    push that 0
+    push constant 36
+    call Math.multiply 2
+    add
+    pop local 0
+    goto RouletteGame_126
+label RouletteGame_127
+label RouletteGame_126
+    push this 0
+    push local 0
+    add
+    pop this 0
+    push constant 21
+    push constant 6
+    call Output.moveCursor 2
+    pop temp 0
+    push local 0
+    push constant 0
+    gt
+    not
+    if-goto RouletteGame_129
+    push this 22
+    call Output.printString 1
+    pop temp 0
+    push local 0
+    call Output.printInt 1
+    pop temp 0
+    push this 24
+    call Output.printString 1
+    pop temp 0
+    goto RouletteGame_128
+label RouletteGame_129
+    push this 23
+    call Output.printString 1
+    pop temp 0
+label RouletteGame_128
+    push constant 0
+    return
+function RouletteGame.runAnimation 3
+    push argument 0
+    pop pointer 0
+    push constant 20
+    push constant 8
+    call Output.moveCursor 2
+    pop temp 0
+    push constant 11
+    call String.new 1
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    push constant 21
+    push constant 6
+    call Output.moveCursor 2
+    pop temp 0
+    push constant 11
+    call String.new 1
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    push constant 19
+    push constant 11
+    call Output.moveCursor 2
+    pop temp 0
+    push constant 5
+    call String.new 1
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    push constant 32
+    call String.appendChar 2
+    call Output.printString 1
+    pop temp 0
+    push constant 0
+    pop local 0
+    push constant 0
+    pop local 1
+    push constant 20
+    pop local 2
+label RouletteGame_130
+    push local 0
+    push constant 40
+    lt
+    not
+    if-goto RouletteGame_131
+    push local 1
+    push constant 1
+    add
+    pop local 1
+    push local 1
+    push constant 7
+    gt
+    not
+    if-goto RouletteGame_133
+    push constant 0
+    pop local 1
+    goto RouletteGame_132
+label RouletteGame_133
+label RouletteGame_132
+    push pointer 0
+    push local 1
+    call RouletteGame.drawBall 2
+    pop temp 0
+    push local 2
+    call Sys.wait 1
+    pop temp 0
+    push local 0
+    push constant 15
+    gt
+    not
+    if-goto RouletteGame_135
+    push local 2
+    push constant 5
+    add
+    pop local 2
+    goto RouletteGame_134
+label RouletteGame_135
+label RouletteGame_134
+    push local 0
+    push constant 30
+    gt
+    not
+    if-goto RouletteGame_137
+    push local 2
+    push constant 10
+    add
+    pop local 2
+    goto RouletteGame_136
+label RouletteGame_137
+label RouletteGame_136
+    push local 0
+    push constant 1
+    add
+    pop local 0
+    goto RouletteGame_130
+label RouletteGame_131
+    push constant 0
+    return
+function RouletteGame.drawBall 0
+    push argument 0
+    pop pointer 0
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 110
+    push constant 80
+    call Screen.drawCircle 3
+    pop temp 0
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 110
+    push constant 70
+    call Screen.drawCircle 3
+    pop temp 0
+    push pointer 0
+    call RouletteGame.drawWheelDetails 1
+    pop temp 0
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push argument 1
+    push constant 0
+    eq
+    not
+    if-goto RouletteGame_139
+    push constant 100
+    push constant 35
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_138
+label RouletteGame_139
+label RouletteGame_138
+    push argument 1
+    push constant 1
+    eq
+    not
+    if-goto RouletteGame_141
+    push constant 153
+    push constant 57
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_140
+label RouletteGame_141
+label RouletteGame_140
+    push argument 1
+    push constant 2
+    eq
+    not
+    if-goto RouletteGame_143
+    push constant 175
+    push constant 110
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_142
+label RouletteGame_143
+label RouletteGame_142
+    push argument 1
+    push constant 3
+    eq
+    not
+    if-goto RouletteGame_145
+    push constant 153
+    push constant 163
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_144
+label RouletteGame_145
+label RouletteGame_144
+    push argument 1
+    push constant 4
+    eq
+    not
+    if-goto RouletteGame_147
+    push constant 100
+    push constant 185
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_146
+label RouletteGame_147
+label RouletteGame_146
+    push argument 1
+    push constant 5
+    eq
+    not
+    if-goto RouletteGame_149
+    push constant 47
+    push constant 163
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_148
+label RouletteGame_149
+label RouletteGame_148
+    push argument 1
+    push constant 6
+    eq
+    not
+    if-goto RouletteGame_151
+    push constant 25
+    push constant 110
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_150
+label RouletteGame_151
+label RouletteGame_150
+    push argument 1
+    push constant 7
+    eq
+    not
+    if-goto RouletteGame_153
+    push constant 47
+    push constant 57
+    push constant 6
+    call Screen.drawCircle 3
+    pop temp 0
+    goto RouletteGame_152
+label RouletteGame_153
+label RouletteGame_152
+    push constant 0
+    return
+function RouletteGame.drawWheelDetails 0
+    push argument 0
+    pop pointer 0
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 40
+    push constant 100
+    push constant 180
+    call Screen.drawLine 4
+    pop temp 0
+    push constant 30
+    push constant 110
+    push constant 170
+    push constant 110
+    call Screen.drawLine 4
+    pop temp 0
+    push constant 50
+    push constant 60
+    push constant 150
+    push constant 160
+    call Screen.drawLine 4
+    pop temp 0
+    push constant 150
+    push constant 60
+    push constant 50
+    push constant 160
+    call Screen.drawLine 4
+    pop temp 0
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 110
+    push constant 10
+    call Screen.drawCircle 3
+    pop temp 0
+    push constant 0
+    return
+function RouletteGame.showResult 0
+    push argument 0
+    pop pointer 0
+    push constant 20
+    push constant 8
+    call Output.moveCursor 2
+    pop temp 0
+    push this 25
+    call Output.printString 1
+    pop temp 0
+    push argument 1
+    call Output.printInt 1
+    pop temp 0
+    push constant 19
+    push constant 11
+    call Output.moveCursor 2
+    pop temp 0
+    push argument 1
+    push constant 0
+    eq
+    not
+    if-goto RouletteGame_155
+    push this 28
+    call Output.printString 1
+    pop temp 0
+    goto RouletteGame_154
+label RouletteGame_155
+    push argument 1
+    push argument 1
+    push constant 2
+    call Math.divide 2
+    push constant 2
+    call Math.multiply 2
+    sub
+    push constant 0
+    eq
+    not
+    if-goto RouletteGame_157
+    push this 26
+    call Output.printString 1
+    pop temp 0
+    goto RouletteGame_156
+label RouletteGame_157
+    push this 27
+    call Output.printString 1
+    pop temp 0
+label RouletteGame_156
+label RouletteGame_154
+    push constant 200
+    call Sys.wait 1
+    pop temp 0
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 110
+    push constant 5
+    call Screen.drawCircle 3
+    pop temp 0
+    push constant 200
+    call Sys.wait 1
+    pop temp 0
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 110
+    push constant 5
+    call Screen.drawCircle 3
+    pop temp 0
+    push constant 0
+    return
+function RouletteGame.drawTable 0
+    push argument 0
+    pop pointer 0
+    call Screen.clearScreen 0
+    pop temp 0
+    push constant 1
+    neg
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 110
+    push constant 90
+    call Screen.drawCircle 3
+    pop temp 0
+    push constant 0
+    call Screen.setColor 1
+    pop temp 0
+    push constant 100
+    push constant 110
+    push constant 70
+    call Screen.drawCircle 3
+    pop temp 0
+    push pointer 0
+    call RouletteGame.drawWheelDetails 1
+    pop temp 0
+    push constant 200
+    push constant 0
+    push constant 200
+    push constant 255
+    call Screen.drawLine 4
+    pop temp 0
+    push constant 0
+    push constant 0
+    call Output.moveCursor 2
+    pop temp 0
+    push this 20
+    call Output.printString 1
+    pop temp 0
+    push this 1
+    call Output.printString 1
+    pop temp 0
+    push constant 0
+    push constant 47
+    call Output.moveCursor 2
+    pop temp 0
+    push this 21
+    call Output.printString 1
+    pop temp 0
+    push constant 22
+    push constant 12
+    call Output.moveCursor 2
+    pop temp 0
+    push this 31
+    call Output.printString 1
+    pop temp 0
+    push constant 0
+    return
